@@ -24,7 +24,7 @@ The first demo is a motion-typography title card, not yet a full-footage editing
 - `SKILL.md` — HyperFrame Motion Studio skill v1.1.0.
 - `references/style-presets.md` — 19 art-direction presets.
 - `references/earshot-integration.md` — Earshot installation, cue generation, timing and verification.
-- `scripts/generate_sfx.py` — Earshot CLI adapter. Supports the repository cue format and Earshot `sounds/want` spec format, optional catalogue sound IDs and deterministic seeds.
+- `scripts/generate_sfx.py` — Earshot CLI adapter. Supports the repository cue format and Earshot `sounds/want` spec format, optional catalogue sound IDs and deterministic seeds.\n- `scripts/analyze_media.py` — FFprobe-based source inspection; writes a JSON report with duration, codecs, resolution, frame rate and audio stream details.\n- `.github/workflows/inspect-media.yml` — free GitHub Actions workflow to inspect a source video and publish the report as a 7-day artifact.
 - `config/sfx-cues.example.json` — sample demo cue list.
 - `templates/earshot-sfx.example.json` — original Earshot sound-spec example.
 - `.github/workflows/render-demo.yml` — automatic Earshot generation, HyperFrames lint/render, MP4 verification and artifact upload.
@@ -61,7 +61,7 @@ ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_t
 
 WAV is used for Earshot SFX. The optional listening-model extra is not installed.
 
-## GitHub Actions render
+## Free media inspection (FFmpeg + FFprobe)\n\nThe repository includes a source-media inspection workflow. It runs FFmpeg/FFprobe on a free GitHub-hosted runner and saves a JSON report as a 7-day artifact. The local command is:\n\n```bash\npython scripts/analyze_media.py assets/source.mp4 --output output/media-report.json\n```\n\nTo run it in GitHub Actions, place a source file at `assets/source.mp4`, `assets/source.mov` or `assets/source.mkv`, then open **Actions → Inspect source media → Run workflow**. The workflow fails clearly if no source file is present. FFmpeg/FFprobe inspect and transcode media; they do not replace ChatGPT's general-purpose Data Analysis feature.\n\n**Privacy warning:** this repository is public. Do not commit personal or private footage into it. Use a private repository or a local copy for personal footage. GitHub Actions usage is subject to GitHub's free-minute and artifact limits.\n\n## GitHub Actions render
 
 Every push changing the composition, SFX config, adapter or assets runs the render workflow. You can also start it manually from the Actions tab using **Build and render demo video → Run workflow**.
 
