@@ -1,73 +1,66 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1080, height=1920" />
-  <title>HyperFrame Motion Studio — Render Test</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>
-    :root { --bg:#08090d; --paper:#f4f0e8; --gold:#d8ad68; --muted:#85838b; }
-    * { box-sizing:border-box; }
-    html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
-    body { font-family: Inter, Arial, sans-serif; color:var(--paper); }
-    #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:
-      radial-gradient(ellipse at 50% 42%, rgba(117,83,54,.28), transparent 42%),
-      linear-gradient(155deg,#11131b 0%,#08090d 58%,#17110d 100%); }
-    .grain { position:absolute; inset:0; opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
-    .orb { position:absolute; width:650px; height:650px; left:215px; top:470px; border-radius:50%; border:1px solid rgba(216,173,104,.24); box-shadow:0 0 90px rgba(216,173,104,.08), inset 0 0 80px rgba(216,173,104,.05); }
-    .orb:before,.orb:after { content:""; position:absolute; inset:42px; border:1px solid rgba(216,173,104,.13); border-radius:50%; }
-    .orb:after { inset:100px; }
-    .line { position:absolute; left:100px; right:100px; height:1px; background:linear-gradient(90deg,transparent,rgba(216,173,104,.65),transparent); transform:scaleX(0); transform-origin:center; }
-    .topline { top:230px; } .bottomline { bottom:260px; }
-    .eyebrow { position:absolute; top:280px; left:0; width:100%; text-align:center; color:var(--gold); font-size:22px; letter-spacing:.42em; font-weight:700; opacity:0; }
-    .headline { position:absolute; top:650px; left:70px; right:70px; text-align:center; font-size:112px; line-height:.98; letter-spacing:-.065em; font-weight:850; }
-    .headline span { display:block; overflow:hidden; }
-    .headline .gold { color:var(--gold); }
-    .sub { position:absolute; top:1085px; left:145px; right:145px; color:#c7c1b8; text-align:center; font-size:31px; line-height:1.45; letter-spacing:.01em; opacity:0; }
-    .stamp { position:absolute; bottom:330px; left:0; width:100%; text-align:center; color:var(--muted); font-size:19px; letter-spacing:.35em; opacity:0; }
-    .number { position:absolute; top:150px; left:100px; color:#77737a; font-size:18px; letter-spacing:.25em; opacity:0; }
-    .endmark { position:absolute; bottom:190px; left:0; width:100%; text-align:center; color:var(--gold); font-size:20px; letter-spacing:.48em; opacity:0; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080,height=1920"/>
+<title>HyperFrame — Glitch Cyberpunk Demo</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--cyan:#00f5ff;--pink:#ff2bd6;--lime:#d7ff3f;--bg:#050610}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:Arial,Helvetica,sans-serif;color:#f5f7ff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#17113b 0%,#09091a 42%,#03040a 100%)}
+.grid{position:absolute;inset:-100px;background-image:linear-gradient(rgba(0,245,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.09) 1px,transparent 1px);background-size:72px 72px;transform:perspective(650px) rotateX(58deg) scale(1.8);transform-origin:50% 70%;opacity:.45}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.035) 6px,transparent 7px);opacity:.35}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 30%,rgba(0,0,0,.78) 100%)}
+.ring{position:absolute;width:690px;height:690px;left:195px;top:485px;border:2px solid rgba(0,245,255,.55);border-radius:50%;box-shadow:0 0 35px rgba(0,245,255,.24),inset 0 0 45px rgba(255,43,214,.15)}
+.ring:before,.ring:after{content:"";position:absolute;inset:35px;border:1px solid rgba(255,43,214,.55);border-radius:50%}
+.ring:after{inset:95px;border-color:rgba(0,245,255,.3)}
+.cross{position:absolute;left:540px;top:300px;width:2px;height:1300px;background:linear-gradient(transparent,rgba(0,245,255,.5),transparent);opacity:.4}
+.eyebrow{position:absolute;top:275px;width:100%;text-align:center;color:var(--cyan);font-size:22px;letter-spacing:.55em;font-weight:bold;opacity:0}
+.serial{position:absolute;top:150px;left:90px;color:#78839f;font-size:18px;letter-spacing:.3em;opacity:0}
+.head{position:absolute;top:690px;left:45px;right:45px;text-align:center;font-size:128px;line-height:.9;letter-spacing:-.075em;font-weight:1000;text-transform:uppercase}
+.word{display:block;position:relative;opacity:0}
+.cyan{color:var(--cyan);text-shadow:7px 0 var(--pink),-5px 0 rgba(0,245,255,.55)}
+.pink{color:var(--pink);text-shadow:6px 0 var(--cyan)}
+.sub{position:absolute;top:1115px;left:110px;right:110px;text-align:center;color:#c4c9de;font-size:30px;letter-spacing:.13em;line-height:1.55;opacity:0}
+.tag{position:absolute;bottom:340px;width:100%;text-align:center;color:var(--lime);font-size:19px;letter-spacing:.38em;opacity:0}
+.corner{position:absolute;width:90px;height:90px;border-color:var(--cyan);opacity:0}
+.tl{top:90px;left:90px;border-top:3px solid;border-left:3px solid}.tr{top:90px;right:90px;border-top:3px solid;border-right:3px solid}
+.bl{bottom:90px;left:90px;border-bottom:3px solid;border-left:3px solid}.br{bottom:90px;right:90px;border-bottom:3px solid;border-right:3px solid}
+.flash{position:absolute;inset:0;background:var(--cyan);opacity:0;mix-blend-mode:screen}
+.footer{position:absolute;bottom:190px;width:100%;text-align:center;color:#7d829b;font-size:17px;letter-spacing:.42em;opacity:0}
+</style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
-    <div class="grain"></div>
-    <div class="number">HF / 001</div>
-    <div class="line topline"></div>
-    <div class="orb"></div>
-    <div class="eyebrow">HYPERFRAME MOTION STUDIO</div>
-    <h1 class="headline">
-      <span class="line-one">CERITA</span>
-      <span class="line-two gold">JADI</span>
-      <span class="line-three">GERAK.</span>
-    </h1>
-    <p class="sub">Dari ide sederhana menjadi visual yang bergerak,<br/>dengan ritme, karakter, dan suara.</p>
-    <div class="line bottomline"></div>
-    <div class="stamp">MOTION DESIGN · SOUND · STORY</div>
-    <div class="endmark">CREATE / RENDER / REPEAT</div>
-
-    <audio id="sfx-whoosh" src="assets/audio/earshot/title_whoosh.wav" data-start="0.35" data-duration="2.2" data-track-index="10" data-volume="0.45"></audio>
-    <audio id="sfx-impact" src="assets/audio/earshot/title_impact.wav" data-start="2.15" data-duration="1.6" data-track-index="11" data-volume="0.55"></audio>
-    <audio id="sfx-glitch" src="assets/audio/earshot/glitch_burst.wav" data-start="7.1" data-duration="1.4" data-track-index="12" data-volume="0.32"></audio>
-  </div>
-  <script>
-    window.__timelines = window.__timelines || {};
-    const tl = gsap.timeline({ paused:true });
-    tl.to(".number", { opacity:1, duration:.35 }, .15)
-      .to(".topline", { scaleX:1, duration:.75, ease:"power3.out" }, .25)
-      .to(".eyebrow", { opacity:1, y:-8, duration:.7, ease:"power2.out" }, .65)
-      .fromTo(".orb", { scale:.72, opacity:0, rotation:-18 }, { scale:1, opacity:1, rotation:0, duration:1.6, ease:"power3.out" }, 1.05)
-      .fromTo(".line-one", { y:100, opacity:0 }, { y:0, opacity:1, duration:.75, ease:"power4.out" }, 1.75)
-      .fromTo(".line-two", { y:110, opacity:0 }, { y:0, opacity:1, duration:.72, ease:"power4.out" }, 2.12)
-      .fromTo(".line-three", { y:110, opacity:0 }, { y:0, opacity:1, duration:.72, ease:"power4.out" }, 2.48)
-      .to(".sub", { opacity:1, y:-10, duration:.8, ease:"power2.out" }, 4.1)
-      .to(".orb", { scale:1.035, duration:2.8, ease:"sine.inOut" }, 4.6)
-      .to(".bottomline", { scaleX:1, duration:.8, ease:"power3.out" }, 7.2)
-      .to(".stamp", { opacity:1, y:-5, duration:.65 }, 7.6)
-      .to(".endmark", { opacity:1, duration:.8 }, 9.7)
-      .to([".headline",".sub"], { opacity:.18, duration:.8 }, 10.7);
-    window.__timelines.main = tl;
-    tl.seek(0);
-  </script>
-</body>
-</html>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+<div class="grid"></div><div class="ring"></div><div class="cross"></div><div class="scan"></div><div class="vignette"></div>
+<div class="serial">HF / CYBER-003</div><div class="eyebrow">HYPERFRAME // MOTION EXPERIMENT</div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<h1 class="head"><span class="word w1 cyan">BREAK</span><span class="word w2">THE</span><span class="word w3 pink">STATIC.</span></h1>
+<p class="sub">NO SIGNAL. NO LIMITS.<br/>CREATE YOUR OWN FREQUENCY.</p>
+<div class="tag">GLITCH · NEON · DIGITAL CHAOS</div><div class="footer">DESIGN THE UNEXPECTED / 2026</div><div class="flash"></div>
+<audio id="sfx-whoosh" src="assets/audio/earshot/title_whoosh.wav" data-start="0.25" data-duration="2.1" data-track-index="10" data-volume="0.42"></audio>
+<audio id="sfx-impact" src="assets/audio/earshot/title_impact.wav" data-start="2.1" data-duration="1.5" data-track-index="11" data-volume="0.6"></audio>
+<audio id="sfx-glitch" src="assets/audio/earshot/glitch_burst.wav" data-start="6.9" data-duration="1.4" data-track-index="12" data-volume="0.48"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.to(".serial,.corner",{opacity:1,duration:.3},.1)
+.to(".eyebrow",{opacity:1,y:-8,duration:.55},.35)
+.fromTo(".ring",{scale:.55,rotation:-35,opacity:0},{scale:1,rotation:0,opacity:1,duration:1.25,ease:"power3.out"},.55)
+.fromTo(".w1",{x:-180,skewX:-18,opacity:0},{x:0,skewX:0,opacity:1,duration:.48,ease:"power4.out"},1.45)
+.fromTo(".w2",{y:100,opacity:0},{y:0,opacity:1,duration:.38,ease:"back.out(2)"},1.82)
+.fromTo(".w3",{x:180,skewX:18,opacity:0},{x:0,skewX:0,opacity:1,duration:.48,ease:"power4.out"},2.12)
+.to(".flash",{opacity:.55,duration:.06},2.62).to(".flash",{opacity:0,duration:.28},2.7)
+.to(".head",{x:8,duration:.06},4.25).to(".head",{x:-7,duration:.06},4.32).to(".head",{x:0,duration:.08},4.39)
+.to(".sub",{opacity:1,y:-12,duration:.7,ease:"power2.out"},4.8)
+.to(".ring",{rotation:26,duration:4,ease:"none"},5.2)
+.to(".tag,.footer",{opacity:1,duration:.65},7.1)
+.to(".w3",{x:5,duration:.05},8.2).to(".w3",{x:-5,duration:.05},8.27).to(".w3",{x:0,duration:.08},8.34)
+.to(".head,.sub",{opacity:.25,duration:.7},10.65);
+window.__timelines.main=tl;tl.seek(0);
+</script>
+</body></html>
