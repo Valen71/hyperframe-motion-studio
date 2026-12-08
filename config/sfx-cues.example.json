@@ -4,17 +4,20 @@
   "cues": [
     {
       "id": "title_whoosh",
-      "description": "a short airy cinematic whoosh for a bold title reveal, smooth attack and soft tail",
+      "description": "a short airy whoosh for a title reveal",
+      "sound": "whoosh/airy",
       "seed": 101
     },
     {
       "id": "title_impact",
-      "description": "a restrained low cinematic impact with a soft punch and short tail",
+      "description": "a deep low boom for a title reveal",
+      "sound": "boom/deep",
       "seed": 202
     },
     {
       "id": "glitch_burst",
-      "description": "a brief digital glitch burst with stuttering static texture, sharp and compact",
+      "description": "a short digital glitch burst",
+      "sound": "glitch/burst",
       "seed": 303
     }
   ]
