@@ -53,7 +53,7 @@ jobs:
 
       - name: Install HyperFrames browser runtime
         run: |
-          npx --yes hyperframes@latest browser --install
+          npx --yes hyperframes@latest browser --force
           npx --yes hyperframes@latest doctor
 
       - name: Lint composition
