@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.analyze_media import inspect_media
+from scripts.analyze_media import inspect_media, parse_scene_times, parse_silence_events
 
 
 class AnalyzeMediaTests(unittest.TestCase):
@@ -30,6 +30,17 @@ class AnalyzeMediaTests(unittest.TestCase):
         self.assertEqual(report["video"]["width"], 1080)
         self.assertTrue(report["has_audio"])
         self.assertEqual(report["audio"][0]["codec"], "aac")
+        self.assertEqual(report["analysis"]["scene_detection"], "skipped")
+
+    def test_parse_scene_timestamps(self):
+        log = "[Parsed_showinfo] n:1 pts_time:1.250 fmt:yuv420p\\n[Parsed_showinfo] n:2 pts_time:3.500"
+        self.assertEqual(parse_scene_times(log), [1.25, 3.5])
+
+    def test_parse_silence_intervals(self):
+        log = "silence_start: 1.2\\nsilence_end: 2.7 | silence_duration: 1.5"
+        self.assertEqual(parse_silence_events(log), [
+            {"start_seconds": 1.2, "end_seconds": 2.7, "duration_seconds": 1.5}
+        ])
 
     def test_missing_input_is_reported(self):
         with self.assertRaises(FileNotFoundError):
