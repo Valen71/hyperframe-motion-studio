@@ -1,0 +1,9 @@
+{
+  "sounds": [
+    {"name": "transition-whoosh", "want": "a short, airy cinematic whoosh for a meaningful scene transition"},
+    {"name": "title-impact", "want": "a restrained low impact when a bold title settles on screen"},
+    {"name": "soft-riser", "want": "a gentle rising breath leading into an important reveal"},
+    {"name": "word-tick", "want": "a tiny soft tick for a selected kinetic typography emphasis"},
+    {"name": "digital-glitch", "want": "a brief subtle digital glitch accent, not harsh or noisy"}
+  ]
+}
