@@ -32,6 +32,7 @@ jobs:
 
       - name: Render all individual preset previews
         run: |
+          mkdir -p output
           python scripts/render_preset_previews.py | tee output/preset-preview-render.log
           test "$(find output/preset-previews -maxdepth 1 -name '*.mp4' | wc -l)" -eq 19
 
