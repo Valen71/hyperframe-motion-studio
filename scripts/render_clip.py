@@ -38,7 +38,7 @@ def ass_time(seconds: float) -> str:
 
 
 def ass_escape(value: str) -> str:
-    return value.replace("\\\\", r"\\\\").replace("{", r"\\{").replace("}", r"\\}").replace("\\n", " ")
+    return value.replace("\\", r"\\").replace("{", r"\\{").replace("}", r"\\}").replace("\n", " ")
 
 
 def make_ass(transcript: dict, start: float, end: float, style: str = "podcast",
@@ -82,7 +82,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             tags.append(f"{{\\k{duration_cs}}}{ass_escape(word.get('text', '').strip())}")
         text = " ".join(tags)
         events.append(f"Dialogue: 0,{ass_time(event_start-start)},{ass_time(event_end-start)},Karaoke,,0,0,0,,{text}")
-    return header + "\\n".join(events) + "\\n"
+    return header + "\n".join(events) + "\n"
 
 
 def render(input_path: Path, transcript_path: Path, candidates_path: Path, candidate_index: int,
@@ -101,7 +101,7 @@ def render(input_path: Path, transcript_path: Path, candidates_path: Path, candi
     output.parent.mkdir(parents=True, exist_ok=True)
     ass_path = output.with_suffix(".ass")
     ass_path.write_text(make_ass(transcript, start, end, style, preset_id), encoding="utf-8")
-    subtitle_arg = str(ass_path.resolve()).replace("\\\\", "/").replace(":", r"\\:").replace("'", r"\\'")
+    subtitle_arg = str(ass_path.resolve()).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
     vf = f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1,subtitles='{subtitle_arg}'"
     command = [
         "ffmpeg", "-hide_banner", "-y", "-ss", str(start), "-i", str(input_path),
