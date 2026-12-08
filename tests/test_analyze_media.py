@@ -9,7 +9,7 @@ from scripts.analyze_media import inspect_media, parse_scene_times, parse_silenc
 
 
 class AnalyzeMediaTests(unittest.TestCase):
-    @patch("scripts.analyze_media.shutil.which", return_value="/usr/bin/ffprobe")
+    @patch("scripts.analyze_media.shutil.which", side_effect=lambda name: "/usr/bin/ffprobe" if name == "ffprobe" else None)
     @patch("scripts.analyze_media.subprocess.run")
     def test_reports_video_and_audio_streams(self, run, _which):
         run.return_value = subprocess.CompletedProcess(
