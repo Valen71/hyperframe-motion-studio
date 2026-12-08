@@ -7,7 +7,7 @@ import json
 import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]  # Keep the preset catalog portable from any working directory
 CATALOG_PATH = ROOT / "config" / "preset-catalog.json"
 LEGACY_STYLES = {
     "podcast": {"font": "Arial", "size": 74, "primary": "&H00FFFFFF", "highlight": "&H0000D7FF", "outline": 5, "bold": 1},
