@@ -108,3 +108,20 @@ The 19 presets are art-direction guides, not a claim that every effect is alread
 - The GitHub Actions artifact expires after 7 days; download the MP4 to keep a copy.
 - Earshot sound selection is catalogue-based. Read its output and audition the result; prompts do not guarantee an exact acoustic match.
 - Full footage editing, subtitle workflows and all 19 preset implementations remain follow-on work.
+
+
+## Source footage analysis
+
+The FFprobe inspector now also uses FFmpeg filters when the matching stream exists:
+
+- Scene-change candidates are reported as timestamps using the FFmpeg scene score threshold of 0.35. These are edit suggestions, not guaranteed semantic scene boundaries.
+- Silent intervals are reported when audio stays below -35 dB for at least 0.4 seconds. Background music or room tone can affect this detector.
+- The JSON report includes an `analysis` status for each detector. If FFmpeg is unavailable or a stream is absent, that detector is marked as skipped.
+
+Run locally with:
+
+```bash
+python scripts/analyze_media.py path/to/source.mp4 --output output/media-report.json
+```
+
+The report is an assistive pre-edit analysis. It does not yet select viral moments, transcribe speech, create subtitles, or render a finished edit.
