@@ -1,0 +1,94 @@
+name: Build and render demo video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Generate Earshot SFX and render MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Earshot base package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+          earshot --version
+          earshot doctor
+
+      - name: Generate sound effects
+        run: |
+          python scripts/generate_sfx.py --config config/sfx-cues.example.json
+          test -s assets/audio/earshot/title_whoosh.wav
+          test -s assets/audio/earshot/title_impact.wav
+          test -s assets/audio/earshot/glitch_burst.wav
+
+      - name: Install HyperFrames browser runtime
+        run: |
+          npx --yes hyperframes@latest browser --install
+          npx --yes hyperframes@latest doctor
+
+      - name: Lint composition
+        run: npx --yes hyperframes@latest lint .
+
+      - name: Render MP4
+        run: |
+          mkdir -p output
+          npx --yes hyperframes@latest render --quality draft --fps 30 --output output/hyperframe-earshot-demo.mp4
+
+      - name: Verify MP4 and audio streams
+        run: |
+          test -s output/hyperframe-earshot-demo.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of json output/hyperframe-earshot-demo.mp4 | tee output/ffprobe.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("output/ffprobe.json").read_text())
+          streams = p.get("streams", [])
+          video = [s for s in streams if s.get("codec_type") == "video"]
+          audio = [s for s in streams if s.get("codec_type") == "audio"]
+          assert video, "MP4 has no video stream"
+          assert audio, "MP4 has no audio stream; Earshot SFX were expected"
+          assert video[0].get("width") == 1080 and video[0].get("height") == 1920, f"Unexpected dimensions: {video[0]}"
+          duration = float(p.get("format", {}).get("duration", 0))
+          assert duration >= 11.5, f"Video too short: {duration}"
+          print(f"PASS: {duration:.2f}s, 1080x1920, video + audio streams")
+          PY
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframe-earshot-demo-mp4
+          path: |
+            output/hyperframe-earshot-demo.mp4
+            output/ffprobe.json
+          if-no-files-found: error
+          retention-days: 7
