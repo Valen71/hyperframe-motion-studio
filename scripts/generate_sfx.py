@@ -83,6 +83,8 @@ def main() -> int:
             continue
 
         command = [earshot, "make", cue["description"], "-o", str(target)]
+        if cue.get("sound"):
+            command.extend(["--sound", str(cue["sound"])])
         if cue.get("seed") is not None:
             command.extend(["--seed", str(cue["seed"])])
         print("RUN:", " ".join(command))
