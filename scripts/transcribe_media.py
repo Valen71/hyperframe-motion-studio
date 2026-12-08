@@ -49,7 +49,7 @@ def write_srt(rows: list[dict], path: Path, word_level: bool = True) -> None:
     for index, (start, end, text) in enumerate(entries, 1):
         lines.extend([str(index), f"{timestamp(start)} --> {timestamp(end)}", text, ""])
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> int:
@@ -87,7 +87,7 @@ def main() -> int:
             "segments": rows,
         }
         (args.output_dir / "transcript.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         write_srt(rows, args.output_dir / "subtitles-word-level.srt", word_level=True)
         write_srt(rows, args.output_dir / "subtitles-segment-level.srt", word_level=False)
