@@ -17,9 +17,20 @@ def load_config(path: Path) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Cannot read config {path}: {exc}") from exc
-    if not isinstance(data, dict) or not isinstance(data.get("cues"), list):
-        raise SystemExit("Config must be an object containing a 'cues' array.")
-    return data
+    if not isinstance(data, dict):
+        raise SystemExit("Config must be a JSON object.")
+    if isinstance(data.get("cues"), list):
+        return {"output_dir": data.get("output_dir", "public/sfx"), "cues": data["cues"]}
+    if isinstance(data.get("sounds"), list):
+        # Native Earshot spec shape used by the original HyperFrame package.
+        return {
+            "output_dir": data.get("output_dir", "public/sfx"),
+            "cues": [
+                {"id": item.get("name"), "description": item.get("want")}
+                for item in data["sounds"] if isinstance(item, dict)
+            ],
+        }
+    raise SystemExit("Config must contain either a 'cues' array or Earshot 'sounds' array.")
 
 
 def validate_cues(cues: list[Any]) -> None:
