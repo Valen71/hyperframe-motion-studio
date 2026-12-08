@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate 19 short, self-contained motion-style preview MP4s from synthetic demo graphics."""
+# Output is a style sampler, not a render of user footage.
 from __future__ import annotations
 import json, subprocess
 from pathlib import Path
