@@ -4,12 +4,15 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=1080,height=1920"/>
 <title>HyperFrame — Glitch Cyberpunk Demo v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root{--cyan:#67f7ff;--pink:#ff3bd4;--acid:#d8ff4a;--ink:#070811;--muted:#a4abc0}
 *{box-sizing:border-box}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
-body{font-family:Arial,Helvetica,sans-serif;color:#f6f7fb}
+body{font-family:'Space Grotesk',sans-serif;color:#f6f7fb}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 53% 54%,#17152c 0%,#0b0c18 44%,#05060c 100%)}
 .noise{position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
 .grid{position:absolute;left:-10%;right:-10%;bottom:-120px;height:760px;background-image:linear-gradient(rgba(103,247,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(103,247,255,.12) 1px,transparent 1px);background-size:72px 72px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(transparent,#000 22%,transparent 96%)}
@@ -17,7 +20,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#f6f7fb}
 .brand{color:var(--cyan);font-weight:800}
 .rule{position:absolute;top:160px;left:88px;width:904px;height:1px;background:linear-gradient(90deg,var(--cyan),rgba(255,255,255,.08),var(--pink))}
 .kicker{position:absolute;top:245px;left:92px;color:var(--acid);font-size:19px;font-weight:700;letter-spacing:.34em;opacity:0}
-.head{position:absolute;top:325px;left:82px;right:82px;margin:0;font-family:'Arial Narrow',Impact,Arial,sans-serif;font-stretch:condensed;font-size:154px;line-height:.82;letter-spacing:-.055em;font-weight:900;text-transform:uppercase}
+.head{position:absolute;top:325px;left:82px;right:82px;margin:0;font-family:'Bebas Neue','Space Grotesk',sans-serif;font-size:174px;line-height:.84;letter-spacing:.005em;font-weight:400;text-transform:uppercase}
 .line{display:block;opacity:0;white-space:nowrap}
 .line.one{color:#f6f7fb}
 .line.two{text-align:right;color:var(--cyan);text-shadow:8px 0 rgba(255,59,212,.7)}
