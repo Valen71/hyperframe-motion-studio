@@ -1,0 +1,2 @@
+# Free local speech transcription (CPU-friendly)
+faster-whisper>=1.1,<2
