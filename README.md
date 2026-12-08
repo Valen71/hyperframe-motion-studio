@@ -157,3 +157,16 @@ python scripts/rank_clips.py output/transcription/transcript.json --output outpu
 ```
 
 The ranking is a transparent heuristic using hook vocabulary, questions, emphasis and speech density, with up to 10 non-overlapping candidate windows. It is an editing aid, not an AI judgment of virality or emotional meaning. Review the selected excerpts and trim boundaries before rendering.
+
+
+## Render a selected vertical clip with word-synced captions
+
+After producing the transcript and clip candidates, render a selected candidate (candidate index starts at 0):
+
+```bash
+python scripts/transcribe_media.py path/to/source.mp4 --model base --language id
+python scripts/rank_clips.py output/transcription/transcript.json --output output/clip-candidates.json
+python scripts/render_clip.py path/to/source.mp4 --candidate 0 --style podcast --output output/final/clip-vertical.mp4
+```
+
+The renderer uses FFmpeg to trim the chosen time range, center-crop to 1080×1920, encode H.264/AAC, and burn word-timed ASS karaoke captions. Available caption treatments: `podcast`, `cinematic`, and `bold`. It requires FFmpeg with the subtitles/libass filter. The source audio is retained; this renderer does not yet add new music or Earshot effects to arbitrary source footage. It is a functional first render path, not a full nonlinear editor or intelligent face-tracking reframer.
