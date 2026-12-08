@@ -146,3 +146,14 @@ Outputs in `output/transcription/`:
 Use `--model small` for a possible accuracy improvement at higher CPU/RAM cost, or `--model tiny` for faster lower-accuracy drafts. Accuracy depends on recording quality, accent, music and overlapping voices; review the transcript before publishing. Word timestamps are model estimates, not guaranteed frame-perfect timing.
 
 The transcription dependency is optional and is not installed in the lightweight media-inspection workflow. For personal footage, run it locally. Do not commit private source video to this public repository.
+
+
+## Transcript-based clip candidate ranking
+
+After transcription, rank possible 15–60 second short-form excerpts:
+
+```bash
+python scripts/rank_clips.py output/transcription/transcript.json --output output/clip-candidates.json
+```
+
+The ranking is a transparent heuristic using hook vocabulary, questions, emphasis and speech density, with up to 10 non-overlapping candidate windows. It is an editing aid, not an AI judgment of virality or emotional meaning. Review the selected excerpts and trim boundaries before rendering.
