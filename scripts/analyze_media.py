@@ -13,7 +13,7 @@ from pathlib import Path
 
 def parse_scene_times(log: str) -> list[float]:
     """Extract selected-frame timestamps emitted by FFmpeg showinfo."""
-    return [round(float(value), 3) for value in re.findall(r"pts_time:([0-9]+(?:\\.[0-9]+)?)", log)]
+    return [round(float(value), 3) for value in re.findall(r"pts_time:([0-9]+(?:\.[0-9]+)?)", log)]
 
 
 def parse_silence_events(log: str) -> list[dict]:
@@ -105,7 +105,7 @@ def main() -> int:
     try:
         report = inspect_media(args.input)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report, indent=2))
         if not report["has_video"] and not report["audio"]:
             print("ERROR: no audio or video streams were detected", file=sys.stderr)
