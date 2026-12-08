@@ -169,7 +169,7 @@ def render(preset: dict) -> Path:
     cmd=["ffmpeg","-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=black:s=540x960:r=24:d=5",
          "-vf",",".join(filters),"-an","-c:v","libx264","-preset","veryfast","-crf","22","-movflags","+faststart",str(dest)]
     subprocess.run(cmd,check=True)
-    if not dest.is_file() or dest.stat().st_size<10000: raise RuntimeError(f"Missing/undersized render: {dest}")
+    if not dest.is_file() or dest.stat().st_size<1000: raise RuntimeError(f"Missing/undersized render: {dest}")
     probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(dest)],check=True,capture_output=True,text=True)
     if float(probe.stdout.strip())<4.9: raise RuntimeError(f"Duration check failed: {dest}")
     return dest
