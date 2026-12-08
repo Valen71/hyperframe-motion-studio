@@ -37,7 +37,7 @@ def rank_segments(payload: dict, min_duration: float = 15.0, max_duration: float
             if duration < min_duration:
                 continue
             combined = " ".join(text_parts).strip()
-            tokens = re.findall(r"[\\w']+", combined.lower())
+            tokens = re.findall(r"[\w']+", combined.lower())
             if not tokens:
                 continue
             hook_hits = sum(1 for token in tokens if token in terms)
@@ -83,7 +83,7 @@ def main() -> int:
     clips = rank_segments(payload, args.min_duration, args.max_duration)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"method": "heuristic-editorial-ranking", "clips": clips},
-                                       ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                                       ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Ranked {len(clips)} non-overlapping clip candidates: {args.output}")
     return 0
 
