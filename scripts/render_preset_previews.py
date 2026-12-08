@@ -80,7 +80,7 @@ def style_layers(pid: str, accent: str, fg: str) -> list[str]:
         return ["drawbox=x='-540+mod(t*900,1080)':y=0:w=250:h=960:color=0x00B8FF@0.25:t=fill",
                 "drawbox=x=0:y=300:w=iw:h=8:color=white@0.8:t=fill",
                 drawtext("/// FAST",BOLD,42,accent,"40","220+mod(t*220,500)"),
-                "drawbox=x=0:y=0:w=iw:h=ih:color=white@0.08:t=8:enable='between(mod(t,1),0,0.08)'"]
+                "drawbox=x=0:y='mod(t*700,960)':w=iw:h=24:color=white@0.10:t=fill"]
     if pid == "glitch-cyberpunk":
         return ["drawbox=x='mod(t*500,540)':y=270:w=iw:h=5:color=0x00F5FF@0.7:t=fill",
                 "drawbox=x=0:y=480:w=iw:h=22:color=0xFF2B9D@0.25:t=fill",
@@ -110,9 +110,9 @@ def style_layers(pid: str, accent: str, fg: str) -> list[str]:
                 drawtext("HYPERFRAME  /  NEWS DESK",BOLD,18,"FFFFFF","28","835"),
                 "drawbox=x='mod(t*180,700)-160':y=900:w=160:h=5:color=0xF04B4B:t=fill"]
     if pid == "infographic-animation":
-        return ["drawbox=x=90:y=570:w=70:h='-220+220*t/5':color=0x23D6AE:t=fill",
-                "drawbox=x=205:y=570:w=70:h='-360+360*t/5':color=0x23D6AE:t=fill",
-                "drawbox=x=320:y=570:w=70:h='-290+290*t/5':color=0x23D6AE:t=fill",
+        return ["drawbox=x=90:y='570-220*t/5':w=70:h='220*t/5':color=0x23D6AE:t=fill",
+                "drawbox=x=205:y='570-360*t/5':w=70:h='360*t/5':color=0x23D6AE:t=fill",
+                "drawbox=x=320:y='570-290*t/5':w=70:h='290*t/5':color=0x23D6AE:t=fill",
                 drawtext("42%   68%   91%",BOLD,25,fg,"65","620"),
                 drawtext("GROWTH / DATA",REG,18,accent,"(w-text_w)/2","690")]
     if pid == "comic-book":
