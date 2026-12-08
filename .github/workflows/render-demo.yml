@@ -31,10 +31,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg from runner package index
-        run: |
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version
+      - name: Install FFmpeg
+        uses: FedericoCarboni/setup-ffmpeg@v3
+      - name: Verify FFmpeg
+        run: ffmpeg -version
 
       - name: Install Earshot base package
         run: |
