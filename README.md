@@ -78,30 +78,50 @@ The workflow:
 
 Earshot generates sound effects, not speech or a complete music score. The base install runs on CPU and does not require the optional listening models. The demo uses explicit catalogue sound IDs for whoosh, boom and glitch cues. Listen to the output and adjust levels/cue choices for each real project.
 
-## Preset library
+## Preset library — 19 selectable options
 
-The 19 presets are art-direction guides, not a claim that every effect is already bundled as a runtime component:
+The preset catalog lives in `config/preset-catalog.json`. Each preset has its own named ID, caption typography profile (font family, size, colors, weight and outline), a base art direction, and an honest implementation status.
 
-1. Podcast Viral
-2. Cinematic Motivation
-3. Kinetic Typography
-4. Documentary Storytelling
-5. Advanced Motion Graphics
-6. Hand-Drawn / Stickman Animation
-7. Velocity Edit
-8. Glitch Cyberpunk
-9. 3D Parallax
-10. Whiteboard Explainer
-11. Anime-inspired Edit
-12. News Broadcast
-13. Infographic Animation
-14. Comic Book
-15. Luxury Editorial
-16. Vintage Film
-17. Vlog Cinematic
-18. Music Visualizer
-19. 2D Character Animation
+List the options:
 
+```bash
+python scripts/render_clip.py --list-presets
+```
+
+Render with a selected preset:
+
+```bash
+python scripts/render_clip.py path/to/source.mp4 --preset cinematic-motivation --candidate 0 --output output/final/cinematic.mp4
+```
+
+Available preset IDs:
+
+| # | Preset | ID |
+|---:|---|---|
+| 1 | Podcast Viral | `podcast-viral` |
+| 2 | Cinematic Motivation | `cinematic-motivation` |
+| 3 | Kinetic Typography | `kinetic-typography` |
+| 4 | Documentary Storytelling | `documentary-storytelling` |
+| 5 | Advanced Motion Graphics | `advanced-motion-graphics` |
+| 6 | Hand-Drawn / Stickman | `hand-drawn-stickman` |
+| 7 | Velocity Edit | `velocity-edit` |
+| 8 | Glitch Cyberpunk | `glitch-cyberpunk` |
+| 9 | 3D Parallax | `3d-parallax` |
+| 10 | Whiteboard Explainer | `whiteboard-explainer` |
+| 11 | Anime-inspired Edit | `anime-inspired` |
+| 12 | News Broadcast | `news-broadcast` |
+| 13 | Infographic Animation | `infographic-animation` |
+| 14 | Comic Book | `comic-book` |
+| 15 | Luxury Editorial | `luxury-editorial` |
+| 16 | Vintage Film | `vintage-film` |
+| 17 | Vlog Cinematic | `vlog-cinematic` |
+| 18 | Music Visualizer | `music-visualizer` |
+| 19 | 2D Character Animation | `2d-character-animation` |
+
+**What is selectable now:** all 19 options select a distinct word-karaoke caption profile in the FFmpeg clip renderer. The previous `--style podcast|cinematic|bold` option remains available for backward compatibility.
+
+**Important boundary:** selecting a preset currently changes the caption treatment, not the entire footage treatment. Scene-level motion graphics such as speed ramps, animated maps, 3D depth layers, whiteboard drawing, anime panels, character rigs, audio-reactive graphics, and Earshot cue placement still require their dedicated composition/renderer implementations. The catalog marks these as art-direction recipes so they are not mistaken for completed one-click effects.
+ 
 ## Current limitations
 
 - The first verified render is a 12-second motion-typography demo, not yet a complete editor for arbitrary source footage.
