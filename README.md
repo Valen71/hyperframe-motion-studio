@@ -1,16 +1,33 @@
 # HYPERFRAME MOTION STUDIO
 
-Standalone agent skill for producing editable HyperFrames videos with a free, local-first workflow, plus optional Earshot-generated sound effects.
+Standalone HyperFrames motion-design video project with a free, local-first workflow and optional Earshot-generated sound effects.
+
+## First working render
+
+A real demo MP4 has been rendered by GitHub Actions and downloaded for inspection:
+
+- File: `hyperframe-earshot-demo.mp4`
+- Duration: 12 seconds
+- Canvas: 1080 × 1920 (9:16)
+- Video: H.264
+- Audio: AAC (Earshot-generated sound effects)
+- FFprobe verification: passed
+- HyperFrames lint: passed
+- Visual inspection: representative frames at 1, 3, 6, 8 and 10.5 seconds inspected
+- Output artifact: GitHub Actions run #10, artifact `hyperframe-earshot-demo-mp4` (retained for 7 days)
+
+The first demo is a motion-typography title card, not yet a full-footage editing application. It proves the basic render path and Earshot SFX-to-MP4 pipeline work.
 
 ## Contents
 
-- `SKILL.md` — original HyperFrame Motion Studio skill v1.1.0.
-- `references/style-presets.md` — the complete 19 art-direction presets.
-- `references/earshot-integration.md` — Earshot installation, cue generation, timing, and verification.
-- `templates/README.md` — safe project scaffold notes.
+- `index.html` — 12-second portrait HyperFrames demo composition.
+- `SKILL.md` — HyperFrame Motion Studio skill v1.1.0.
+- `references/style-presets.md` — 19 art-direction presets.
+- `references/earshot-integration.md` — Earshot installation, cue generation, timing and verification.
+- `scripts/generate_sfx.py` — Earshot CLI adapter. Supports the repository cue format and Earshot `sounds/want` spec format, optional catalogue sound IDs and deterministic seeds.
+- `config/sfx-cues.example.json` — sample demo cue list.
 - `templates/earshot-sfx.example.json` — original Earshot sound-spec example.
-- `scripts/generate_sfx.py` — optional adapter that generates WAV cues from either this repo's cue manifest or the original Earshot `sounds/want` format.
-- `config/sfx-cues.example.json` — sample cue manifest.
+- `.github/workflows/render-demo.yml` — automatic Earshot generation, HyperFrames lint/render, MP4 verification and artifact upload.
 - `tests/` — adapter configuration tests.
 
 ## Install the skill
@@ -19,42 +36,75 @@ Copy this folder into the skills directory used by your coding agent. For Codex,
 
 `.agents/skills/hyperframe-motion-studio/SKILL.md`
 
-For a global skill, use the global skills directory supported by your installed agent. Restart or refresh the agent, then ask it to use `hyperframe-motion-studio`.
-
-The official HyperFrames core skill is complementary. Update it from your actual HyperFrames project directory using the current supported CLI command; verify with `npx hyperframes --help` before running any updater.
+The official HyperFrames core skill is complementary. In a real project, use the current official scaffold and commands for the installed CLI release.
 
 ## Local prerequisites
 
-- Node.js 22.19+ (verify against current CLI documentation)
+- Node.js 22.19+
 - FFmpeg and FFprobe on PATH
 - HyperFrames CLI via `npx hyperframes`
 - Python 3.10+ only if using Earshot
 
-## Earshot SFX integration
+## Local render
 
-Install the base CPU-only package from its official GitHub repository (not the similarly named PyPI package):
+From the repository root:
 
 ```bash
 python -m pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
-earshot doctor
-```
-
-Generate the sample cue set:
-
-```bash
 python scripts/generate_sfx.py --config config/sfx-cues.example.json
+npx hyperframes browser --force
+npx hyperframes doctor
+npx hyperframes lint .
+npx hyperframes render --quality draft --fps 30 --output output/hyperframe-earshot-demo.mp4
+ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height -of json output/hyperframe-earshot-demo.mp4
 ```
 
-The adapter writes WAV files to `public/sfx/` and a JSON manifest. Existing WAVs are not overwritten unless `--overwrite` is passed. The original Earshot spec format in `templates/earshot-sfx.example.json` is also supported by the adapter when passed with `--config`.
+WAV is used for Earshot SFX. The optional listening-model extra is not installed.
 
-Earshot creates sound effects, not speech or a complete music score. Optional listening-model extras are not installed by this workflow.
+## GitHub Actions render
 
-## Current verification status
+Every push changing the composition, SFX config, adapter or assets runs the render workflow. You can also start it manually from the Actions tab using **Build and render demo video → Run workflow**.
 
-- Repository files: committed and individually fetched back from GitHub.
-- Earshot integration code and instructions: committed.
-- Earshot package installation and actual SFX generation: **not yet run in this session**.
-- HyperFrames CLI install, preview, and MP4 render: **not yet run in this session**.
-- Original 19 preset definitions: included as art-direction guides; they are not claims that all effects are already implemented as runtime components.
+The workflow:
+1. installs Node.js, Python, FFmpeg and Earshot's base CPU package;
+2. generates three SFX WAV files from the Earshot catalogue;
+3. installs HyperFrames' browser runtime;
+4. lints the composition;
+5. renders an MP4;
+6. checks H.264 video, AAC audio, 1080×1920 dimensions and duration with FFprobe;
+7. uploads the MP4 and probe report as a 7-day artifact.
 
-This repository contains the original supplied skill archive's text files plus an additional Earshot CLI adapter and basic CI checks. It is not yet a verified runnable HyperFrames video project. Start from the official HyperFrames scaffold as documented in `templates/README.md`, then test on the target computer.
+## Earshot notes
+
+Earshot generates sound effects, not speech or a complete music score. The base install runs on CPU and does not require the optional listening models. The demo uses explicit catalogue sound IDs for whoosh, boom and glitch cues. Listen to the output and adjust levels/cue choices for each real project.
+
+## Preset library
+
+The 19 presets are art-direction guides, not a claim that every effect is already bundled as a runtime component:
+
+1. Podcast Viral
+2. Cinematic Motivation
+3. Kinetic Typography
+4. Documentary Storytelling
+5. Advanced Motion Graphics
+6. Hand-Drawn / Stickman Animation
+7. Velocity Edit
+8. Glitch Cyberpunk
+9. 3D Parallax
+10. Whiteboard Explainer
+11. Anime-inspired Edit
+12. News Broadcast
+13. Infographic Animation
+14. Comic Book
+15. Luxury Editorial
+16. Vintage Film
+17. Vlog Cinematic
+18. Music Visualizer
+19. 2D Character Animation
+
+## Current limitations
+
+- The first verified render is a 12-second motion-typography demo, not yet a complete editor for arbitrary source footage.
+- The GitHub Actions artifact expires after 7 days; download the MP4 to keep a copy.
+- Earshot sound selection is catalogue-based. Read its output and audition the result; prompts do not guarantee an exact acoustic match.
+- Full footage editing, subtitle workflows and all 19 preset implementations remain follow-on work.
