@@ -3,6 +3,11 @@ name: Build and render demo video
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "config/**"
+      - "scripts/**"
+      - "assets/**"
   workflow_dispatch:
 
 permissions:
