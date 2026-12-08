@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "note": "All 19 presets are selectable for a caption treatment in the FFmpeg renderer. Full scene-level motion design remains a separate HyperFrames composition workflow; do not imply that selecting a preset automatically creates every listed visual effect.",
   "presets": [
     {
