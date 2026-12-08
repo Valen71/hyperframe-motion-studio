@@ -60,6 +60,11 @@ jobs:
           npx --yes hyperframes@latest browser --force
           npx --yes hyperframes@latest doctor
 
+      - name: Verify selectable preset catalog
+        run: |
+          python scripts/render_clip.py --list-presets | tee output/presets.txt
+          test "$(wc -l < output/presets.txt)" -eq 19
+
       - name: Lint composition
         run: npx --yes hyperframes@latest lint .
 
