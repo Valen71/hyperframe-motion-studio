@@ -1,0 +1,78 @@
+name: Render 19 preset preview videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/preset-catalog.json"
+      - "scripts/render_preset_previews.py"
+      - ".github/workflows/preset-previews.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preset-previews-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  previews:
+    name: Render and verify all 19 individual previews
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core zip
+
+      - name: Render all individual preset previews
+        run: |
+          python scripts/render_preset_previews.py | tee output/preset-preview-render.log
+          test "$(find output/preset-previews -maxdepth 1 -name '*.mp4' | wc -l)" -eq 19
+
+      - name: Create preview index and ZIP
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("output/preset-previews")
+          files = sorted(root.glob("*.mp4"))
+          index = [{"name": p.stem.replace("-", " ").title(), "file": p.name} for p in files]
+          (root / "INDEX.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
+          (Path("output") / "PRESET-PREVIEW-INDEX.txt").write_text(
+              "\\n".join(f"{i+1:02d}. {item['name']} — {item['file']}" for i, item in enumerate(index)) + "\\n",
+              encoding="utf-8")
+          PY
+          cd output && zip -qr hyperframe-19-preset-previews.zip preset-previews
+
+      - name: Verify every preview video
+        run: |
+          for file in output/preset-previews/*.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$file" | grep -q 'h264,540,960'
+            test "$(stat -c%s "$file")" -gt 10000
+          done
+          echo "PASS: 19 individual H.264 portrait preview videos verified."
+
+      - name: Upload preview pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframe-19-preset-preview-videos
+          path: |
+            output/hyperframe-19-preset-previews.zip
+            output/PRESET-PREVIEW-INDEX.txt
+            output/preset-preview-render.log
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload individual preview videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframe-individual-preset-mp4s
+          path: output/preset-previews/*.mp4
+          if-no-files-found: error
+          retention-days: 14
