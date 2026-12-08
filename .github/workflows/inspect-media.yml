@@ -1,0 +1,56 @@
+name: Inspect source media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/source.mp4"
+      - "assets/source.mov"
+      - "assets/source.mkv"
+      - "scripts/analyze_media.py"
+      - ".github/workflows/inspect-media.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg and FFprobe
+        uses: FedericoCarboni/setup-ffmpeg@v3
+
+      - name: Verify media tools
+        run: |
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Check for source video
+        id: source
+        shell: bash
+        run: |
+          if [ -f assets/source.mp4 ]; then
+            echo "path=assets/source.mp4" >> "$GITHUB_OUTPUT"
+          elif [ -f assets/source.mov ]; then
+            echo "path=assets/source.mov" >> "$GITHUB_OUTPUT"
+          elif [ -f assets/source.mkv ]; then
+            echo "path=assets/source.mkv" >> "$GITHUB_OUTPUT"
+          else
+            echo "No assets/source.mp4, .mov, or .mkv found. Add a source file and rerun."
+            exit 1
+          fi
+
+      - name: Generate media report
+        run: python scripts/analyze_media.py "${{ steps.source.outputs.path }}" --output output/media-report.json
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframe-media-inspection
+          path: output/media-report.json
+          if-no-files-found: error
+          retention-days: 7
