@@ -7,133 +7,285 @@
       "name": "Podcast Viral",
       "base_style": "podcast",
       "status": "caption-ready",
-      "description": "Bold white captions with yellow keyword emphasis; punchy speaker-first framing."
+      "description": "Bold white captions with yellow keyword emphasis; punchy speaker-first framing.",
+      "caption": {
+        "font": "Arial",
+        "size": 76,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000D7FF",
+        "outline": 5,
+        "bold": 1
+      }
     },
     {
       "id": "cinematic-motivation",
       "name": "Cinematic Motivation",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Ivory captions with restrained gold emphasis; calm cinematic pacing."
+      "description": "Ivory captions with restrained gold emphasis; calm cinematic pacing.",
+      "caption": {
+        "font": "Georgia",
+        "size": 68,
+        "primary": "&H00F5F0E8",
+        "highlight": "&H0038B8D8",
+        "outline": 3,
+        "bold": 0
+      }
     },
     {
       "id": "kinetic-typography",
       "name": "Kinetic Typography",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Large high-contrast word emphasis; typography-led treatment."
+      "description": "Large high-contrast word emphasis; typography-led treatment.",
+      "caption": {
+        "font": "Arial",
+        "size": 88,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000FFFF",
+        "outline": 6,
+        "bold": 1
+      }
     },
     {
       "id": "documentary-storytelling",
       "name": "Documentary Storytelling",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Clean ivory captions with restrained emphasis for narration."
+      "description": "Clean ivory captions with restrained emphasis for narration.",
+      "caption": {
+        "font": "Georgia",
+        "size": 64,
+        "primary": "&H00F3F0E8",
+        "highlight": "&H008AB5D0",
+        "outline": 3,
+        "bold": 0
+      }
     },
     {
       "id": "advanced-motion-graphics",
       "name": "Advanced Motion Graphics",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Strong geometric-style caption emphasis; scene graphics are composition-dependent."
+      "description": "Strong geometric-style caption emphasis; scene graphics are composition-dependent.",
+      "caption": {
+        "font": "Arial",
+        "size": 78,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H00E6FF4A",
+        "outline": 5,
+        "bold": 1
+      }
     },
     {
       "id": "hand-drawn-stickman",
       "name": "Hand-Drawn / Stickman",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Simple readable captions; hand-drawn character animation requires a dedicated composition."
+      "description": "Simple readable captions; hand-drawn character animation requires a dedicated composition.",
+      "caption": {
+        "font": "Trebuchet MS",
+        "size": 70,
+        "primary": "&H002B2925",
+        "highlight": "&H004D8CCB",
+        "outline": 3,
+        "bold": 1
+      }
     },
     {
       "id": "velocity-edit",
       "name": "Velocity Edit",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Large impact captions for fast cuts; speed ramps are not added by this caption renderer."
+      "description": "Large impact captions for fast cuts; speed ramps are not added by this caption renderer.",
+      "caption": {
+        "font": "Arial",
+        "size": 86,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000BFFF",
+        "outline": 6,
+        "bold": 1
+      }
     },
     {
       "id": "glitch-cyberpunk",
       "name": "Glitch Cyberpunk",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Bright cyan/yellow emphasis on dark footage; glitch overlays require a dedicated composition."
+      "description": "Bright cyan/yellow emphasis on dark footage; glitch overlays require a dedicated composition.",
+      "caption": {
+        "font": "Arial",
+        "size": 82,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H00FFF767",
+        "outline": 6,
+        "bold": 1
+      }
     },
     {
       "id": "3d-parallax",
       "name": "3D Parallax",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Minimal ivory captions; depth movement requires layered source assets."
+      "description": "Minimal ivory captions; depth movement requires layered source assets.",
+      "caption": {
+        "font": "Arial",
+        "size": 68,
+        "primary": "&H00F5F0E8",
+        "highlight": "&H00E0B56B",
+        "outline": 3,
+        "bold": 0
+      }
     },
     {
       "id": "whiteboard-explainer",
       "name": "Whiteboard Explainer",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Dark clean captions suited to white backgrounds; drawing animation requires a dedicated composition."
+      "description": "Dark clean captions suited to white backgrounds; drawing animation requires a dedicated composition.",
+      "caption": {
+        "font": "Trebuchet MS",
+        "size": 68,
+        "primary": "&H00222222",
+        "highlight": "&H004A8CCB",
+        "outline": 2,
+        "bold": 0
+      }
     },
     {
       "id": "anime-inspired",
       "name": "Anime-inspired Edit",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Large energetic emphasis captions; original/licensed anime-style graphics must be supplied separately."
+      "description": "Large energetic emphasis captions; original/licensed anime-style graphics must be supplied separately.",
+      "caption": {
+        "font": "Arial",
+        "size": 88,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000A5FF",
+        "outline": 6,
+        "bold": 1
+      }
     },
     {
       "id": "news-broadcast",
       "name": "News Broadcast",
       "base_style": "podcast",
       "status": "caption-ready",
-      "description": "Compact broadcast-style emphasis; lower thirds and tickers are composition-dependent."
+      "description": "Compact broadcast-style emphasis; lower thirds and tickers are composition-dependent.",
+      "caption": {
+        "font": "Arial",
+        "size": 64,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000D7FF",
+        "outline": 4,
+        "bold": 1
+      }
     },
     {
       "id": "infographic-animation",
       "name": "Infographic Animation",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Clean numeric/narration captions; charts and data callouts require a dedicated composition."
+      "description": "Clean numeric/narration captions; charts and data callouts require a dedicated composition.",
+      "caption": {
+        "font": "Arial",
+        "size": 68,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000CFA8",
+        "outline": 3,
+        "bold": 1
+      }
     },
     {
       "id": "comic-book",
       "name": "Comic Book",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Heavy impact captions; halftone panels and speech bubbles require a dedicated composition."
+      "description": "Heavy impact captions; halftone panels and speech bubbles require a dedicated composition.",
+      "caption": {
+        "font": "Arial",
+        "size": 90,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000BFFF",
+        "outline": 7,
+        "bold": 1
+      }
     },
     {
       "id": "luxury-editorial",
       "name": "Luxury Editorial",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Refined ivory captions with subtle gold accent."
+      "description": "Refined ivory captions with subtle gold accent.",
+      "caption": {
+        "font": "Georgia",
+        "size": 66,
+        "primary": "&H00F2E9D8",
+        "highlight": "&H0057B7D8",
+        "outline": 2,
+        "bold": 0
+      }
     },
     {
       "id": "vintage-film",
       "name": "Vintage Film",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Warm ivory captions; grain and film damage are not added by this caption renderer."
+      "description": "Warm ivory captions; grain and film damage are not added by this caption renderer.",
+      "caption": {
+        "font": "Georgia",
+        "size": 68,
+        "primary": "&H00E9E0CC",
+        "highlight": "&H006BA6C8",
+        "outline": 3,
+        "bold": 0
+      }
     },
     {
       "id": "vlog-cinematic",
       "name": "Vlog Cinematic",
       "base_style": "cinematic",
       "status": "caption-ready",
-      "description": "Natural, restrained captions for lifestyle footage."
+      "description": "Natural, restrained captions for lifestyle footage.",
+      "caption": {
+        "font": "Arial",
+        "size": 68,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0084D6E8",
+        "outline": 3,
+        "bold": 0
+      }
     },
     {
       "id": "music-visualizer",
       "name": "Music Visualizer",
       "base_style": "bold",
       "status": "caption-ready",
-      "description": "Bold lyric/narration emphasis; audio-reactive visuals are not generated by this caption renderer."
+      "description": "Bold lyric/narration emphasis; audio-reactive visuals are not generated by this caption renderer.",
+      "caption": {
+        "font": "Arial",
+        "size": 82,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H00D5A6FF",
+        "outline": 5,
+        "bold": 1
+      }
     },
     {
       "id": "2d-character-animation",
       "name": "2D Character Animation",
       "base_style": "podcast",
       "status": "caption-ready",
-      "description": "Readable character-dialogue captions; character rig animation requires a dedicated composition."
+      "description": "Readable character-dialogue captions; character rig animation requires a dedicated composition.",
+      "caption": {
+        "font": "Trebuchet MS",
+        "size": 70,
+        "primary": "&H00FFFFFF",
+        "highlight": "&H0000D7FF",
+        "outline": 4,
+        "bold": 1
+      }
     }
   ]
 }
