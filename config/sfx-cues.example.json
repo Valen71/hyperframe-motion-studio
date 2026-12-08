@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "output_dir": "public/sfx",
+  "output_dir": "assets/audio/earshot",
   "cues": [
     {
       "id": "title_whoosh",
@@ -8,7 +8,7 @@
       "seed": 101
     },
     {
-      "id": "transition_impact",
+      "id": "title_impact",
       "description": "a restrained low cinematic impact with a soft punch and short tail",
       "seed": 202
     },
@@ -16,11 +16,6 @@
       "id": "glitch_burst",
       "description": "a brief digital glitch burst with stuttering static texture, sharp and compact",
       "seed": 303
-    },
-    {
-      "id": "ui_pop",
-      "description": "a tiny clean soft pop sound for a card appearing on screen",
-      "seed": 404
     }
   ]
 }
