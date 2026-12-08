@@ -62,6 +62,7 @@ jobs:
 
       - name: Verify selectable preset catalog
         run: |
+          mkdir -p output
           python scripts/render_clip.py --list-presets | tee output/presets.txt
           test "$(wc -l < output/presets.txt)" -eq 19
 
