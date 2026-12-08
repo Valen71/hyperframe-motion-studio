@@ -92,6 +92,26 @@ jobs:
           print(f"PASS: {duration:.2f}s, 1080x1920, video + audio streams")
           PY
 
+      - name: Render all 19 preset preview videos
+        run: |
+          python scripts/render_preset_previews.py | tee output/preset-preview-render.log
+          test "$(find output/preset-previews -maxdepth 1 -name '*.mp4' | wc -l)" -eq 19
+          for file in output/preset-previews/*.mp4; do
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$file" | grep -q 'h264,540,960'
+            test "$(stat -c%s "$file")" -gt 10000
+          done
+          cd output && zip -qr hyperframe-19-preset-previews.zip preset-previews
+
+      - name: Upload 19 preset preview videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframe-19-preset-preview-videos
+          path: |
+            output/hyperframe-19-preset-previews.zip
+            output/preset-preview-render.log
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload rendered MP4
         uses: actions/upload-artifact@v4
         with:
