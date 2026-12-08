@@ -125,3 +125,24 @@ python scripts/analyze_media.py path/to/source.mp4 --output output/media-report.
 ```
 
 The report is an assistive pre-edit analysis. It does not yet select viral moments, transcribe speech, create subtitles, or render a finished edit.
+
+
+## Free local speech transcription and word-timed subtitles
+
+The optional transcription tool uses **faster-whisper** locally. It does not upload footage to this public repository or to a third-party transcription API. The first run downloads the selected model to the machine's cache.
+
+Install and run (CPU / Indonesian auto-detection):
+
+```bash
+python -m pip install -r requirements-whisper.txt
+python scripts/transcribe_media.py path/to/video.mp4 --model base --language id --device cpu --compute-type int8
+```
+
+Outputs in `output/transcription/`:
+- `transcript.json` — detected language, segment text, word timestamps and confidence.
+- `subtitles-word-level.srt` — one subtitle cue per recognized word.
+- `subtitles-segment-level.srt` — phrase/segment subtitles.
+
+Use `--model small` for a possible accuracy improvement at higher CPU/RAM cost, or `--model tiny` for faster lower-accuracy drafts. Accuracy depends on recording quality, accent, music and overlapping voices; review the transcript before publishing. Word timestamps are model estimates, not guaranteed frame-perfect timing.
+
+The transcription dependency is optional and is not installed in the lightweight media-inspection workflow. For personal footage, run it locally. Do not commit private source video to this public repository.
